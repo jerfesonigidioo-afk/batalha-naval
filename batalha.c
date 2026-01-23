@@ -1,36 +1,64 @@
 #include <stdio.h>
+#define coluna 10
+#define linha 10
 
+int main() {
 
-int main(){
+    int tabuleiro [linha][coluna];
+    int i,j;
 
-char linha [50] = {"  A ""B ""C ""D ""E ""F ""G ""H ""I ""J \n"};
-int t [12][12] ={ 
-  {1,0,0,0,0,0,0,0,3,3,3},
-  {2,0,0,0,0,0,0,0,0,0,0},
-  {3,0,0,3,3,3,0,0,0,0,0},
-  {4,0,0,0,0,0,0,0,0,0,0},
-  {5,0,0,0,0,0,0,0,0,0,0},
-  {6,0,0,0,0,0,3,3,3,0,0},
-  {7,0,3,0,0,0,0,0,0,0,0},
-  {8,0,3,0,0,0,0,3,0,0,0},
-  {9,0,3,0,0,0,0,3,0,0,0},
-  {10,0,0,0,0,0,0,3,0,0,0}
-};
+    //aqui se forma o tabuleiro 10x10//
 
- printf("%s \n",linha);
+    for ( i = 0; i < linha; i++)
+    {
+       for ( j = 0; j < coluna; j++)
+       {
+        tabuleiro[i][j] = 0;
+        }
+    }
 
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[0][0],t[0][1],t[0][2],t[0][3],t[0][4],t[0][5],t[0][6],t[0][7],t[0][8],t[0][9],t[0][10]);
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[1][0],t[1][1],t[1][2],t[1][3],t[1][4],t[1][5],t[1][6],t[1][7],t[1][8],t[1][9],t[1][10]);
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[2][0],t[2][1],t[2][2],t[2][3],t[2][4],t[2][5],t[2][6],t[2][7],t[2][8],t[2][9],t[2][10]);
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[3][0],t[3][1],t[3][2],t[3][3],t[3][4],t[3][5],t[3][6],t[3][7],t[3][8],t[3][9],t[3][10]);
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[4][0],t[4][1],t[4][2],t[4][3],t[4][4],t[4][5],t[4][6],t[4][7],t[4][8],t[4][9],t[4][10]);
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[5][0],t[5][1],t[5][2],t[5][3],t[5][4],t[5][5],t[5][6],t[5][7],t[5][8],t[5][9],t[5][10]);
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[6][0],t[6][1],t[6][2],t[6][3],t[6][4],t[6][5],t[6][6],t[6][7],t[6][8],t[6][9],t[6][10]);
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[7][0],t[7][1],t[7][2],t[7][3],t[7][4],t[7][5],t[7][6],t[7][7],t[7][8],t[7][9],t[7][10]);
-printf("%d   %d %d %d %d %d %d %d %d %d %d \n",t[8][0],t[8][1],t[8][2],t[8][3],t[8][4],t[8][5],t[8][6],t[8][7],t[8][8],t[8][9],t[8][10]);
-printf("%d  %d %d %d %d %d %d %d %d %d %d \n",t[9][0],t[9][1],t[9][2],t[9][3],t[9][4],t[9][5],t[9][6],t[9][7],t[9][8],t[9][9],t[9][10]);
+    //aqui criamos os navios//
 
+    //navio na horinzotal//
 
+    for ( i = 0; i < 3 ; i++)
+    {
+        tabuleiro[1][1+i] = 3;    
+    }
 
-    return 0;
+    //navio na vertical//
+
+    for ( i = 0; i < 3; i++)
+    {
+        tabuleiro [5+i][5]= 3;
+    }
+
+    //navio na diagonal 1°//
+
+    for ( i = 0; i < 3; i++)
+    {
+        tabuleiro[7+i][7+i]= 3;
+    }
+
+    //navio na diagonal 2°//
+
+    for ( i = 0; i < 3; i++)
+    {
+        tabuleiro[1+i][9-i]=3;
+    }
+
+    //exibiçao do tabuleiro//
+    
+    printf("!!TABULEIRO DE BATALHA NAVAL!! \n\n");
+
+    for ( i = 0; i < linha ; i++)
+    {
+        for ( j = 0; j < coluna; j++)
+        { 
+       
+        printf(" %d ",tabuleiro[i][j]);
+        }printf("\n");   
+    }
+
+    return 0; 
 }
